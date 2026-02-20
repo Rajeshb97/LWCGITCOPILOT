@@ -1,0 +1,119 @@
+<template>
+    <lightning-card>
+        <div class="calendar-controls">
+            <!-- Toggle: Month / Week -->
+            <lightning-button-group>
+                <lightning-button label="Month" variant={monthViewActive} onclick={showMonthView}></lightning-button>
+                <lightning-button label="Week" variant={weekViewActive} onclick={showWeekView}></lightning-button>
+            </lightning-button-group>
+
+            <!-- Filters -->
+            <div class="filter-group">
+                <lightning-combobox name="doctorFilter" label="Doctor" value={selectedDoctor} options={doctors}
+                    onchange={handleDoctorChange}>
+                </lightning-combobox>
+
+                <lightning-combobox name="departmentFilter" label="Department" value={selectedDepartment}
+                    options={departments} onchange={handleDepartmentChange}>
+                </lightning-combobox>
+            </div>
+            <lightning-button label="Create Appointment" variant="brand" onclick={openCreateModal} class="create-btn">
+            </lightning-button>
+
+        </div>
+
+        <!-- MONTH VIEW -->
+        <template if:true={isMonthView}>
+            <div class="calendar-header">
+                <lightning-button-icon icon-name="utility:chevronleft" onclick={handlePrevMonth}>
+                </lightning-button-icon>
+                <h2>{monthYearLabel}</h2>
+                <lightning-button-icon icon-name="utility:chevronright" onclick={handleNextMonth}>
+                </lightning-button-icon>
+            </div>
+
+            <div class="calendar-grid">
+                <template for:each={daysOfWeek} for:item="day">
+                    <div key={day} class="day-name">{day}</div>
+                </template>
+
+                <template for:each={calendarCells} for:item="cell">
+                    <div key={cell.date} class={cell.className}>
+                        <div class="day-number">{cell.day}</div>
+                        <template if:true={cell.appointments}>
+                            <template for:each={cell.appointments} for:item="appt">
+                                <div key={appt.Id} class="appointment">
+                                    <strong>{appt.Patient__r.Name} - {appt.Doctor__r.Name}</strong><br/>
+                                    <span>{appt.formattedTime}</span>
+                                </div>
+                            </template>
+                        </template>
+                    </div>
+                </template>
+            </div>
+        </template>
+
+        <!-- WEEK VIEW -->
+        <template if:true={isWeekView}>
+            <div class="calendar-toolbar">
+                <lightning-button-icon icon-name="utility:chevronleft" alternative-text="Previous Week"
+                    onclick={handlePrevWeek}>
+                </lightning-button-icon>
+
+                <h2 class="calendar-date-range">{weekDateRange}</h2>
+
+                <lightning-button-icon icon-name="utility:chevronright" alternative-text="Next Week"
+                    onclick={handleNextWeek}>
+                </lightning-button-icon>
+            </div>
+
+            <div class="calendar-header">
+                <div class="time-column-header"></div>
+                <template for:each={weekDays} for:item="day">
+                    <div key={day} class="day-column-header">{day.label}</div>
+                </template>
+            </div>
+
+            <div class="week-calendar-grid">
+                <template for:each={weekSlots} for:item="slot" for:index="index">
+                    <div key={slot.time} class="hour-row">
+                        <div class="time-column">{slot.time}</div>
+                        <template for:each={weekDays} for:item="day">
+                            <div key={day.label} class="calendar-cell {slot.backgroundClass}" data-day={day.value}
+                                data-time={slot.time} onclick={handleCellClick}>
+                                <!-- Appointment goes here -->
+                            </div>
+                        </template>
+                    </div>
+                </template>
+            </div>
+        </template>
+
+        <!-- Modal for Creating Appointment -->
+        <template if:true={showModal}>
+            <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <h2 class="slds-modal__title">Create Appointment</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <lightning-input label="Subject" data-field="Subject__c" onchange={handleChange}>
+                        </lightning-input>
+                        <lightning-combobox label="Doctor" data-field="Doctor__c" value={newAppointment.Doctor__c}
+                            options={doctors} onchange={handleChange}>
+                        </lightning-combobox>
+                        <lightning-input type="datetime" label="Check-In Time" data-field="Check_In_Time__c"
+                            value={newAppointment.Check_In_Time__c} onchange={handleChange}>
+                        </lightning-input>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <lightning-button variant="neutral" label="Cancel" onclick={closeModal}></lightning-button>
+                        <lightning-button variant="brand" label="Save" onclick={saveAppointment}></lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+
+    </lightning-card>
+</template>

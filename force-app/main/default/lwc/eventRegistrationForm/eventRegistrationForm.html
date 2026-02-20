@@ -1,0 +1,47 @@
+<template>
+<lightning-card title="Register for Event">
+        <div class="slds-p-around_medium">
+            <lightning-input 
+                label="Participant Name" 
+                value={participantName} 
+                onchange={handleChange} 
+                data-id="name">
+            </lightning-input>
+
+            <lightning-input 
+                label="Email" 
+                type="email" 
+                value={email} 
+                onchange={handleChange} 
+                data-id="email">
+            </lightning-input>
+
+            <lightning-combobox
+                name="event"
+                label="Select Event"
+                value={selectedEventId}
+                placeholder="Select an Event"
+                options={eventOptions}
+                onchange={handleEventSelect}>
+            </lightning-combobox>
+
+            <template if:true={remainingSeats}>
+                <p class="slds-text-body_regular slds-m-top_small">
+                    <b>Remaining Seats:</b> {remainingSeats}
+                </p>
+            </template>
+
+            <div class="slds-m-top_medium">
+                <lightning-button 
+                    label="Submit Registration" 
+                    onclick={submitRegistration} 
+                    variant="brand">
+                </lightning-button>
+            </div>
+
+            <template if:true={message}>
+                <p class="slds-m-top_medium slds-text-color_success">{message}</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>

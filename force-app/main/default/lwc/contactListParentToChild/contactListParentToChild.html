@@ -1,0 +1,23 @@
+<template>
+<lightning-card title="Contacts">
+        <template if:true={contacts}>
+            <table width="50%" border="1">
+                    <tr>
+                      <th>Name</th>
+                      <th>Email</th>
+                    </tr>
+                    <template for:each={contacts} for:item="contact">
+                        <tr key={contact.Id}>
+                        <td>{contact.Name}</td>
+                        <td>{contact.Email}</td>
+                        </tr>
+                    </template>
+                </table>
+        </template>
+
+        <lightning-input label="Name" value={newContactName} onchange={handleNameChange}></lightning-input>
+        <lightning-input label="Email" value={newContactEmail} onchange={handleEmailChange}></lightning-input>
+        
+        <lightning-button label="Add Contact" variant="brand" onclick={addContact}></lightning-button>
+    </lightning-card>
+</template>

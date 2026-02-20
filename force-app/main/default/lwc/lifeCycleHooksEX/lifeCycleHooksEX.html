@@ -1,0 +1,17 @@
+<template>
+ <lightning-card title="Lifecycle Example">
+    <p class="slds-p-horizontal_small">
+         Hello, {userName}!
+    </p>
+    <template if:true={opportunities}>
+            <ul>
+                <template for:each={opportunities} for:item="opp">
+                    <li key={opp.Id}>{opp.Name} - {opp.StageName}</li>
+                </template>
+            </ul>
+        </template>
+        <template if:true={error}>
+            <p>Error loading data: {error}</p>
+        </template>
+ </lightning-card>
+</template>

@@ -1,0 +1,265 @@
+<template>
+    <lightning-card>
+        <div class="container">
+            <div class="header">
+                <div class="slds-grid slds-grid_align-spread ">
+                    <div class="slds-col my-home" style="color: #256052 padding:1.25px">
+                        <span>Attendance</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pageinner">
+                <header class="slds-border_bottom">
+                    <div class="slds-grid">
+                        <div class="slds-col slds-size_1-of-2 page-title-bar">
+                            <h1> Attendance
+                                <small class="mr-2"> >> view attendance </small>
+                            </h1>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2" style="text-align:end;">
+                            <lightning-button label="Request Attendance" variant="brand" onclick={openModal}
+                                class="slds-m-right_small">
+                            </lightning-button>
+                            <lightning-button variant="neutral" label="Export"></lightning-button>
+                        </div>
+                    </div>
+                </header>
+            </div>
+            <div class="slds-p-horizontal_medium">
+                <p class="slds-text-body_small slds-m-bottom_small">
+                    Justify the attendance on Late, Early Left and Short Total Time for a day.
+                    You can justify your Late by clicking the Justify option under the first punch.
+                    You can justify your Early Left by clicking the Justify option under your Last punch.
+                    You can justify your Short Total Time by clicking the Justify option under the Total time.
+                    You can also request for your missed punch by clicking the Request Punch option
+                </p>
+            </div>
+
+            <div class="date-range-container slds-border_bottom" style="margin-left:2px;">
+                <lightning-button-icon icon-name="utility:chevronleft" alternative-text="Previous Week"
+                    onclick={handlePreviousWeek} class="slds-m-right_small">
+                </lightning-button-icon>
+                <span>{formattedStartDate} - {formattedEndDate}</span>
+                <lightning-button-icon icon-name="utility:chevronright" alternative-text="Next Week"
+                    onclick={handleNextWeek} class="slds-m-left_small">
+                </lightning-button-icon>
+            </div>
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_8-of-12">
+                    <div class="slds-card">
+                        <div class="slds-card__body">
+                            <table class="slds-table slds-table_cell-buffer slds-table_bordered ">
+                                <thead>
+                                    <tr class="slds-line-height_reset">
+                                        <th class="slds-text-title_caps" scope="col">
+                                            <div class="slds-truncate" title="Date">Date</div>
+                                        </th>
+                                        <th class="slds-text-title_caps align-item:c" scope="col">
+                                            <div class="slds-truncate" title="Hours">Hours</div>
+                                        </th>
+                                        <th class="slds-text-title_caps" scope="col">
+                                            <div class="slds-truncate" title="Total">Total</div>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template for:each={currentWeekData} for:item="day">
+                                        <tr key={day.date} class="slds-hint-parent">
+                                            <td data-label="Date">
+                                                <div class="slds-truncate" title={day.date}>{day.date}</div>
+                                            </td>
+                                            <td data-label="Hours">
+                                                <div>
+                                                    <lightning-progress-bar value={day.progress} size="small"
+                                                        variant={day.progressVariant} class="progress-bar">
+                                                    </lightning-progress-bar>
+                                                </div>
+                                                <div class="slds-grid slds-wrap">
+
+                                                    <div class="slds-col slds-size_1-of-3 slds-p-bottom_xx-small">
+                                                        <span class="slds-text-color_weak">In:</span> {day.inTime}
+                                                    </div>
+                                                    <div class="slds-col slds-size_1-of-3">
+                                                        <span class="slds-text-color_weak">Out:</span> {day.outTime}
+                                                    </div>
+                                                    <div class="slds-col slds-size_1-of-3" style="text-align:end;">
+                                                        <span class="slds-text-color_weak"></span> {day.total}
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td data-label="Total">
+                                                <div class="slds-truncate" title={day.total}>{day.total}</div>
+                                            </td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-12">
+                <div class="iconstyle">
+                <lightning-icon icon-name='standard:dashboard' alternative-text='dashboard' size='small' title='dashboard'></lightning-icon>
+                <lightning-icon icon-name='standard:work_summary' alternative-text='work_summary' size='small' title='work_summary' style="margin-left:2px;"></lightning-icon>
+                </div>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12">
+                    <div class="slds-card">
+                        <div class="slds-card__body">
+                            <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                                <thead>
+                                    <tr class="slds-line-height_reset">
+                                        <th class="slds-text-title_caps">
+                                            <div class="slds-truncate" title="Attendance Summary">Attendance Summary
+                                            </div>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <button class="slds-button present" onclick={handleStatusClick}>
+                                Present
+                                     </button>
+                                        </td>
+                                        
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <button class="slds-button " onclick={handleStatusClick}>
+                                Late
+                            </button>
+                                        </td>
+                                        <td>{lateCount}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <button class="slds-button " onclick={handleStatusClick}>
+                                Early Left
+                            </button>
+                                        </td>
+                                        <td>{earlyLeftCount}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <button class="slds-button " onclick={handleStatusClick}>
+                                Late Sitting
+                            </button>
+                                        </td>
+                                        <td>{lateSittingCount}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <button class="slds-button " onclick={handleStatusClick}>
+                                Half Day
+                            </button>
+                                        </td>
+                                        <td>{halfDayCount}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <button class="slds-button absent" onclick={handleStatusClick}>
+                                Absent
+                            </button>
+                                        </td>
+                                        <td>
+                                            <span class="slds-badge absent-badge">{absentCount}</span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <button class="slds-button" onclick={handleStatusClick}>
+                                Leave
+                            </button>
+                                        </td>
+                                        <td>{leaveCount}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <button class="slds-button" onclick={handleStatusClick}>
+                                Weekend
+                            </button>
+                                        </td>
+                                        <td>{weekendCount}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <button class="slds-button" onclick={handleStatusClick}>
+                                Holiday
+                            </button>
+                                        </td>
+                                        <td>{holidayCount}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div class="slds-m-top_medium">
+                                <h3 class="slds-text-heading_small">LOP Details</h3>
+                                <!-- Add LOP details content here -->
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </lightning-card>
+</template>
+
+<!-- <template if:true={isModalOpen}>
+            <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                  
+                    <header class="slds-modal__header">
+                        <h2 class="slds-modal__title">Request Attendance</h2>
+                        <button class="slds-button slds-button_icon slds-modal__close" title="Close" onclick={closeModal}>
+                        <lightning-icon icon-name="utility:close" alternative-text="close" size="small"></lightning-icon>
+                    </button>
+                    </header>
+
+                    <div class="slds-grid">
+                        <div class="slds-col slds-size_1-of-2">
+
+                            <div class="slds-modal__content slds-p-around_medium">
+                                <lightning-input type="date" label="Attendance Date"></lightning-input>
+
+                                <lightning-radio-group name="requestType" label="Request Type" options={requestTypes}
+                                    value={requestType} type="radio">
+                                </lightning-radio-group>
+
+                                <lightning-textarea label="Punches" placeholder="Enter Punches (e.g. 9:00, 18:30)">
+                                </lightning-textarea>
+
+                                <lightning-textarea label="Comment" placeholder="Please enter comment">
+                                </lightning-textarea>
+
+                                <div class="slds-m-top_medium">
+                                    <lightning-button variant="brand" label="Request" class="slds-m-right_small">
+                                    </lightning-button>
+                                    <lightning-button variant="destructive" label="Reset" onclick={resetForm}>
+                                    </lightning-button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!
+                        <div class="slds-col slds-size_1-of-2">
+                            <footer class="slds-modal__footer">
+                                <p class="slds-text-body_small">
+                                    <strong>On Duty:</strong> may be requested if the employee is out of office for
+                                    official work.<br />
+                                    <strong>Requested:</strong> if present but missed punches.<br />
+                                    <strong>Justify - Late:</strong> if late arrival.<br />
+                                    <strong>Justify - EarlyLeft:</strong> if left early.<br />
+                                    <strong>Justify - Total Time:</strong> if total time not achieved.
+                                </p>
+                            </footer>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+           
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template> -->

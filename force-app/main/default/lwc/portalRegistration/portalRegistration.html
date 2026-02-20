@@ -1,0 +1,21 @@
+<template>
+ <lightning-card title="User Registration" icon-name="standard:user" class="slds-p-around_medium">
+        <div class="slds-p-around_medium">
+            <lightning-input label="Name" required></lightning-input>
+            <lightning-input type="email" label="Email" required></lightning-input>
+            <lightning-input type="tel" label="Mobile Number" required></lightning-input>
+             <lightning-input-address
+                address-label="Current Address"
+                street-label="Street"
+                city-label="City"
+                province-label="State"
+                country-label="Country"
+                postal-code-label="Zip Code"
+                required
+                field-level-help="Enter your full address">
+            </lightning-input-address>
+            <lightning-input type="date" label="Date of Birth" required></lightning-input>
+            <lightning-button variant="brand" label="Register" onclick={handleRegister}></lightning-button>
+        </div>
+    </lightning-card>
+</template>

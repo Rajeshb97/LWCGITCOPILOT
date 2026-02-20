@@ -1,0 +1,9 @@
+<template>
+<lightning-card title="Contact Detail">
+        <template if:true={contact.Id}>
+            <lightning-input label="First Name" name="FirstName" value={contact.FirstName} onchange={handleChange}></lightning-input>
+            <lightning-input label="Last Name" name="LastName" value={contact.LastName} onchange={handleChange}></lightning-input>
+            <lightning-button label="Save" onclick={handleSave}></lightning-button>
+        </template>
+    </lightning-card>
+</template>

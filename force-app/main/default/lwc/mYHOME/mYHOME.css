@@ -1,0 +1,147 @@
+.container{
+	background-color: white;
+	color : black;
+	
+}
+.header{
+	padding: 5px;
+	background-color: #ecf8cc;
+	
+}
+.onboarding-button{ 
+	background-color:#a7c770;
+	padding: 5px 5px;
+	border-radius: 10px;
+    color: black;
+}
+.onboarding-button:hover{
+	padding: 5px 5px;
+	border-radius: 10px;
+    color: white;
+}
+.my-home{
+	color: #256052;
+	padding:6px;
+
+}
+/* .pageinner {
+    padding: 0.5rem;
+} */
+.page-title-bar h1>small {
+    font-size: 13px;
+    color: #6d9c5f;
+}
+.page-title-bar {
+    color: #6da6d0;
+   font-size: 23px; /* Adjust the font size as needed */
+    font-family: "Lucida Console";
+    padding: 10;
+    display: flex;
+    /* justify-content: space-between; */
+    align-items: center;
+   /* border-bottom: 1px dotted #e6e8ed;*/
+}
+
+.nav-border{
+    border: solid #e5e5e5;
+    border-width: 1px 0 0;
+    padding-top: .1rem;
+    padding-bottom: .1rem;
+    background-color: #f8f8f8;
+    color: #585858;
+}
+.profilecompletedbox{
+    margin-top: 20px;
+}
+.profile-box {
+    border: solid #e5e5e5;
+    border-width: 1px 0 0;
+    margin-top: 16px;
+    padding: 15px;
+    /* margin-top: 20px; Add some spacing above the box */
+}
+.profile-name{
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    flex-direction: column;
+}
+.profileImage{
+    max-height: 100px; 
+    border-radius: 100%;
+    width :100%;
+    height :100%; 
+}
+.profileSection{
+    font-size: 1.2rem;
+    margin-top: .5rem ;
+    margin-bottom: 0rem;
+     color: #2679b5 ;
+      align-items: center;
+      text-align: center;
+}
+.Designation {
+    color: #888c9b ;
+    text-align: center;
+}
+.font-weight {
+    font-weight: bolder ;
+     font-size: 0.9rem;
+
+}
+.purple{
+    color: #9585bf;
+    font-size: 0.9rem;
+}
+.employeeDetailsbox{
+    margin-top: 40px;
+}
+.profile-Progress{
+    display: flex;
+    justify-content: space-between;
+    border: solid #e5e5e5;
+    border-width: 0 0 1px;
+    padding: 20px 15px;
+    font-weight: bold;
+}
+.progress{
+   border: solid #e5e5e5;
+   border-width: 1px 1px 1px; 
+   height: 8rem;
+   border-radius: 8px;
+}
+.profile-Progress1{
+    padding: 15px;
+    border: solid #e5e5e5;
+    border-width: 1px 1px 1px;
+    margin-right: 2px;
+}
+.profilecompletedbox1{
+   /* display: flex;
+    justify-content: left;
+    align-items: left;
+    border: 1px solid #d8dde6; 
+    padding: 10px; 
+    height: 430px; 
+    width: 130px; 
+    box-sizing: border-box; 
+     border-radius: 5px;
+      margin-left: 2px;*/
+}
+/* .percentage {
+    font-size: 14px;
+    font-weight: 700;
+}
+.outset {
+    border-style: outset;
+}
+.title-bar-Details{
+     color: #2679b5;
+   font-size: 1.5em;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: .5rem;
+    padding: 0 1rem;
+    border-bottom: 1px dotted #e6e8ed;
+} */

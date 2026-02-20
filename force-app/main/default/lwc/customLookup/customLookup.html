@@ -1,0 +1,23 @@
+<template>
+ <div class="slds-form-element">
+        <label class="slds-form-element__label">{label}</label>
+        <div class={boxClass} role="combobox">
+            <lightning-input
+                type="search"
+                placeholder={placeholder}
+                value={searchKey}
+                onchange={handleSearch}
+                class="lookup-input">
+            </lightning-input>
+            <template if:true={showDropdown}>
+                <ul class="slds-listbox slds-dropdown slds-dropdown_fluid">
+                    <template for:each={records} for:item="rec">
+                        <li key={rec.Id} class="slds-listbox__item" data-id={rec.Id} onclick={selectRecord}>
+                            <span class="slds-truncate">{rec.Name}</span>
+                        </li>
+                    </template>
+                </ul>
+            </template>
+        </div>
+    </div>
+</template>

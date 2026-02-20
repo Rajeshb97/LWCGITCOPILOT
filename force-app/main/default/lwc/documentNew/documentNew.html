@@ -1,0 +1,87 @@
+<template>
+    <div class="container">
+        <div class="header">
+            <div class="slds-grid slds-grid_align-spread ">
+                <div class="slds-col my-home" style="color: #256052 padding:1.25px">
+                    <span>Document</span>
+                </div>
+            </div>
+        </div>
+        <div class="slds-box slds-box_xx-small documentDetails">
+            <div class="slds-grid details">
+                <div class="slds-col">
+                    <lightning-input label="Document Title" value={documentTitle} placeholder="Please Enter Title."
+                        class="slds-m-bottom_small">
+                    </lightning-input>
+                </div>
+                <div class="slds-col">
+                    <lightning-combobox label="Category" value={category} placeholder="Select Category"
+                        options={categoryOptions} class="slds-m-bottom_small">
+                    </lightning-combobox>
+                </div>
+                <div class="slds-col">
+                    <lightning-input type="file" label="Choose file" onchange={handleFileChange}
+                        class="slds-m-bottom_small">
+                    </lightning-input>
+                </div>
+                <div class="slds-col">
+                    <button class="fully-custom-upload" onclick={handleUpload}>
+                      <lightning-icon icon-name="utility:upload" size="x-small"></lightning-icon>
+                      <span>Upload</span>
+                     </button>
+                </div>
+            </div>
+        </div>
+         <div class="slds-m-top_large">
+                <div class="slds-grid slds-align_absolute-center slds-m-bottom_small">
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-combobox
+                            value={pageSize}
+                            options={pageSizeOptions}
+                            onchange={handlePageSizeChange}
+                            class="slds-float_left">
+                        </lightning-combobox>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input
+                            type="search"
+                            label="Search"
+                            value={searchTerm}
+                            onchange={handleSearch}
+                            class="slds-float_right">
+                        </lightning-input>
+                    </div>
+                </div>
+         </div>
+         
+                <lightning-datatable
+                    key-field="id"
+                    data={displayedDocuments}
+                    columns={columns}
+                    hide-checkbox-column
+                    show-row-number-column
+                    onrowaction={handleRowAction}>
+                </lightning-datatable>  
+
+
+                  <div class="slds-align_absolute-center slds-m-top_medium">
+                    <lightning-layout>
+                        <lightning-layout-item>
+                            <lightning-button
+                                label="Previous"
+                                onclick={previousPage}
+                                disabled={isFirstPage}></lightning-button>
+                        </lightning-layout-item>
+                        <lightning-layout-item class="slds-p-horizontal_small">
+                            <span>Page {currentPage} of {totalPages}</span>
+                        </lightning-layout-item>
+                        <lightning-layout-item>
+                            <lightning-button
+                                label="Next"
+                                onclick={nextPage}
+                                disabled={isLastPage}></lightning-button>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                </div>
+    </div>
+</template>

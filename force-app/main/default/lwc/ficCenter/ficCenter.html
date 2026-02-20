@@ -1,0 +1,97 @@
+<template>
+    <!-- Global Search Bar -->
+    <div>
+        <lightning-layout class="slds-grid">
+            <lightning-layout-item class="globalSearch">
+                <lightning-input label="" type="search" value={globalSearchKeys} onchange={handleSearchKey}
+                    placeholder="Track and trace-search by Case number, CIF, CASA reference, CASA sequence or status">
+                </lightning-input>
+            </lightning-layout-item>
+            <lightning-layout-item class="searchButton">
+                <lightning-button variant="brand" label="Search" onclick={handleGlobalSearch}></lightning-button>
+            </lightning-layout-item>
+        </lightning-layout>
+    </div>`
+    <!-- Global Search Results Table -->
+    <template if:true={isFilterGlobalCases}>
+        <lightning-datatable key-field="id" data={filterGlobalCases} columns={columns}></lightning-datatable>
+    </template>
+ 
+
+    <!-- Dropdown to Filter by SBU -->
+    <div>
+        <lightning-combobox  label="SBU" value={selectedOption} placeholder="Select an SBU" options={options} onchange={handleOptionChange} ></lightning-combobox>
+    </div>
+    <!-- Tab or Dropdown View Switcher -->
+    <div class="slds-var-m-around_medium">
+        <lightning-button-group>
+            <lightning-button variant="brand" label="Tab View" onclick={handleTabView}></lightning-button>
+            <lightning-button variant="brand" label="Dropdown View" onclick={handleDropdownView}></lightning-button>
+        </lightning-button-group>
+    </div>  
+
+    <!-- Case Data - Tab View -->
+    <template if:true={isLoaded}>
+        <template if:true={tabsData}>
+            <lightning-tabset>
+                <template for:each={tabsData} for:item="tab">
+                    <lightning-tab label={tab.displayTab} key={tab.queueName} value={tab.queueName} title={tab.tabName} onactive={handleActiveTab}>
+                        <template if:true={isCases}>
+                            <c-fic-start-processing button-value={buttonValue}  tab={tab} cases={casesToBeDisplay}></c-fic-start-processing>
+                            <lightning-layout class="localSearch">
+                                <lightning-layout-item>
+                                        <lightning-input label="" type="search" value={localSearchKey} onchange={handleLocalSearchKey} placeholder="Track and trace-search by Case number, CIF, CASA reference, CASA sequence or status"></lightning-input>
+                                </lightning-layout-item>
+                            </lightning-layout>
+                            <lightning-card>
+                                <div>
+                                    <lightning-datatable key-field="id" data={casesToBeDisplay} columns={columns}></lightning-datatable>
+                                </div>
+                                <div slot="footer" class="slds-var-m-vertical_medium">
+                                    <div class="slds-align_absolute-center">
+                                        <div class="slds-p-right_xx-small">
+                                            <lightning-button label="Previous" variant="brand" icon-name="utility:back" onclick={handlePrevious} disabled={disableNext}></lightning-button>
+                                        </div>
+                                        <span class="slds-badge slds-badge_lightest">
+                                            <p>{currentPage} of {totalPage}</p>
+                                        </span>
+                                        <div class="slds-p-left_xx-small">
+                                            <lightning-button label="Next" variant="brand" icon-name="utility:forward" icon-position="right" name="next" onclick={handleNext} disabled={disablePrevious}></lightning-button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </lightning-card>
+                        </template>
+                    </lightning-tab>
+                </template>
+            </lightning-tabset>
+        </template>
+    </template>
+    <!-- <div if:false={isLoaded}>
+        <lightning-spinner alternative-text="Loading..." variant="brand"></lightning-spinner>
+    </div> -->
+
+        <!-- Case Data - Dropdown View -->
+        <template if:false={isTabView}>
+            <lightning-combobox label="Select Queue" value={selectedQueue} options={queueOptions}
+                onchange={handleQueueChange}></lightning-combobox>
+            <template if:true={isCases}>
+                <lightning-layout class="slds-var-m-top_small">
+                    <lightning-layout-item flexibility="grow">
+                        <lightning-input type="search" value={localSearchKey} onchange={handleLocalSearchKey}
+                            placeholder="Search within dropdown selection..."></lightning-input>
+                    </lightning-layout-item>
+                </lightning-layout>
+                <lightning-card class="slds-var-m-top_small">
+                    <lightning-datatable key-field="id" data={casesToBeDisplay} columns={columns}></lightning-datatable>
+                    <div slot="footer" class="slds-align_absolute-center slds-var-m-vertical_medium">
+                        <lightning-button label="Previous" variant="brand" icon-name="utility:back"
+                            onclick={handlePrevious} disabled={disableNext}></lightning-button>
+                        <span class="slds-badge slds-badge_lightest slds-var-m-horizontal_small">{currentPage} of {totalPage}</span>
+                        <lightning-button label="Next" variant="brand" icon-name="utility:forward" icon-position="right"
+                            onclick={handleNext} disabled={disablePrevious}></lightning-button>
+                    </div>
+                </lightning-card>
+            </template>
+        </template>
+</template>

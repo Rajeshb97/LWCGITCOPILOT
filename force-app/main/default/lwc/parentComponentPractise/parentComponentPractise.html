@@ -1,0 +1,6 @@
+<template>
+<lightning-card title="Parent to Child Communication Example">
+    <lightning-input label="Enter Account Id" value={accountId} onchange={handleChange}></lightning-input>
+    <c-parent-to-child-component account-id={accountId}></c-parent-to-child-component>
+</lightning-card>   
+</template>

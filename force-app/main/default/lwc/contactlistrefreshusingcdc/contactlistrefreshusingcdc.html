@@ -1,0 +1,15 @@
+<template>
+<lightning-card title="Contact List with CDC">
+        <lightning-datatable
+            key-field="Id"
+            data={contacts}
+            columns={columns}
+             selected-rows={selectedRowIds}
+            onrowselection={handleRowSelection}>
+        </lightning-datatable>
+
+        <template if:true={selectedContactId}>
+            <c-editable-contact-list contact-id={selectedContactId} onrefresh={refreshContacts}></c-editable-contact-list>
+        </template>
+    </lightning-card>
+</template>

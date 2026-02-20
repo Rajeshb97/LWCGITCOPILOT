@@ -1,0 +1,16 @@
+<template>
+   <lightning-card title="Account List" icon-name="standard:account">
+    <div class="slds-m-around_medium">
+      <ul class="account-list">
+                <template for:each={accounts} for:item="account">
+                    <li key={account.Id} 
+                        onclick={handleAccountSelection}
+                        data-id={account.Id}
+                        class="account-item" style="cursor:pointer">
+                        {account.Name}
+                    </li>
+                </template>
+            </ul>
+  </div>
+  </lightning-card>
+</template>

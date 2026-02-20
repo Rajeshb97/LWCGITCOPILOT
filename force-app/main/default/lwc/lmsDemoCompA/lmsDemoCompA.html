@@ -1,0 +1,15 @@
+<template>
+ <lightning-card title="LMS Component A">
+    <div class="slds-p-horizontal_small">
+      <lightning-input type="text" onchange={handleInputChange} label="Enter Message" placeholder="Enter Message to send">
+      </lightning-input>
+    </div>
+    <br>
+    <div class="slds-p-horizontal_small">
+      <lightning-button variant="brand"
+                        label="Publish"
+                        onclick={publishMessage}>
+      </lightning-button>
+    </div> 
+ </lightning-card>
+</template>

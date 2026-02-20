@@ -1,0 +1,9 @@
+<template>
+<lightning-card title="Child to Parent Example">
+        <c-child-to-parent-two oncontactcreated={handleContactCreated}></c-child-to-parent-two>
+
+        <template if:true={contactName}>
+            <p>Parent received contact: <b>{contactName}</b></p>
+        </template>
+    </lightning-card>
+</template>

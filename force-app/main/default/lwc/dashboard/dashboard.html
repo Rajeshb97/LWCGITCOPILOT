@@ -1,0 +1,132 @@
+<template>
+    <div class="container">
+        <div class="header">
+            <span>Dashboard</span>
+        </div>
+        <div>
+            <header class="page-title-bar slds-border_bottom">
+                <h1> Dashboard
+                    <small> >> Overview and statistics </small>
+                </h1>
+            </header>
+        </div>
+        <div class="slds-grid slds-border_bottom">
+            <div class="slds-col slds-size_1-of-2">
+                <!-- <div class="top-bar-right">
+                    <div class="profile">👤</div>
+                    <div class="time-control">
+                        <button class="time-button" onclick={handleTimeToggle}>{buttonLabel}</button>
+                        <div class="time-display">{displayTime}</div>
+                    </div>
+                </div> -->
+                <div class="charts-grid">
+                    <div class="chart-box">
+                        <canvas class="chart" lwc:dom="manual" data-id="chart1"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="slds-col slds-size_1-of-2 ">
+                <div class="dashboard">
+                    <div class="card1">
+                        <div class="slds-grid ">
+                            <div class="slds-col">
+                                <lightning-icon icon-name="utility:event" size="small" class="slds-m-bottom_xx-small"
+                                    style="justify-content: center; padding-top:6px; padding-left:10px;">
+                                </lightning-icon>
+                            </div>
+                            <div class="slds-col">
+                                <a href="/nextpage" class="holidaylabel">No Holidays</a>
+                                <div class="label">upcoming this year</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card1">
+                        <div class="slds-grid ">
+                            <div class="slds-col">
+                                <lightning-icon icon-name="utility:box" size="small" class="slds-m-bottom_xx-small"
+                                    style="justify-content: center; padding-top:6px; padding-left:10px;"
+                                    alternative-text="Birthday"></lightning-icon>
+                            </div>
+                            <div class="slds-col">
+                                <a href="/nextpage" class="birthdaylabel"> 2</a>
+                                <div class="label">Birthdays this week</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card1">
+                        <div class="slds-grid ">
+                            <div class="slds-col">
+                                <lightning-icon icon-name="utility:date_input" size="small"
+                                    class="slds-m-bottom_xx-small"
+                                    style="justify-content: center; padding-top:6px; padding-left:10px;">
+                                </lightning-icon>
+                            </div>
+                            <div class="slds-col">
+                                <div class="payroll-label">19days</div>
+                                <div class="label">for next payroll</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card1">
+                        <div class="slds-grid ">
+                            <div class="slds-col">
+                                <lightning-icon icon-name="utility:event" size="small" class="slds-m-bottom_xx-small"
+                                    style="justify-content: center; padding-top:6px; padding-left:10px;">
+                                </lightning-icon>
+                            </div>
+                            <div class="slds-col">
+                                <a href="/nextpage" class="profile-label">100%</a>
+                                <div class="label">Profile Completed</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card card-large">
+                        <div class="label" style="text-align: center">Thought of the day</div>
+                        <div class="thought">Within our dreams and aspirations we find our opportunities.</div>
+                        <div class="author">-Sue Ebaugh</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slds-grid slds-gutters">
+            <div class="slds-col slds-size_1-of-2">
+                <div class="box">
+                    <div class="tab">
+                        <button class="tablinks" onclick={handleClick} data-tab="news">🗞️ News/Announcement</button>
+                        <button class="tablinks" onclick={handleClick} data-tab="holidays">⚗️ Holidays</button>
+                        <button class="tablinks" onclick={handleClick} data-tab="birthdays">🎂 Birthdays</button>
+                        <button class="tablinks" onclick={handleClick} data-tab="anniversaries">🎁 Work Anniversaries</button>
+                    </div>
+
+                    <template if:true={isLondon}>
+                        <div class="tabcontent">
+                            <h3>London</h3>
+                            <p>London is the capital city of England.</p>
+                        </div>
+                    </template>
+
+                    <template if:true={isParis}>
+                        <div class="tabcontent">
+                            <h3>Paris</h3>
+                            <p>Paris is the capital of France.</p>
+                        </div>
+                    </template>
+
+                    <template if:true={isTokyo}>
+                        <div class="tabcontent">
+                            <h3>Tokyo</h3>
+                            <p>Tokyo is the capital of Japan.</p>
+                        </div>
+                    </template>
+                </div>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <div class="box">
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

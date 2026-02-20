@@ -1,0 +1,55 @@
+<template>
+    <lightning-card title="Patient Registration" icon-name="standard:account">
+        <div class="slds-m-around_medium">
+            <lightning-input label="Patient Name" type="text" value={patient.Name} onchange={handleInputChange}
+                data-field="Name" required></lightning-input>
+            <lightning-input label="Date of Birth" type="date" value={patient.Date_of_Birth__c}
+                onchange={handleInputChange} data-field="Date_of_Birth__c" required></lightning-input>
+            <lightning-combobox label="Gender" value={patient.Gender__c} placeholder="Select Gender"
+                options={genderOptions} onchange={handleInputChange} data-field="Gender__c" required>
+            </lightning-combobox>
+            <lightning-input label="Phone Number" type="tel" value={patient.Phone_Number__c}
+                onchange={handleInputChange} data-field="Phone_Number__c" required></lightning-input>
+            <lightning-input label="Email" type="email" value={patient.Email__c} onchange={handleInputChange}
+                data-field="Email__c"></lightning-input>
+            <lightning-input label="Emergency Contact Name" type="text" value={patient.Emergency_Contact_Name__c}
+                onchange={handleInputChange} data-field="Emergency_Contact_Name__c"></lightning-input>
+            <lightning-input label="Emergency Contact Phone" type="tel" value={patient.Emergency_Contact_Phone__c}
+                onchange={handleInputChange} data-field="Emergency_Contact_Phone__c"></lightning-input>
+            <lightning-combobox label="Primary Language" value={patient.Primary_Language__c}
+                data-field="Primary_Language__c" options={primaryLanguageOptions} onchange={handleInputChange}
+                placeholder="Select Language"></lightning-combobox>
+             <!-- Medication Status Checkbox -->
+            <lightning-input 
+                type="checkbox"
+                label="Is the patient currently taking medication?"
+                checked={isTakingMedication}
+                onchange={handleMedicationToggle}>
+            </lightning-input>
+
+            <!-- Conditionally show medical record lookup -->
+            <template if:true={isTakingMedication}>
+                <c-custom-lookup
+                    label="Select Medication Record"
+                    placeholder="Search Medications"
+                    object-api-name="Medical_Record__c"
+                    icon-name="standard:product"
+                    data-field="Medication_Record__c"
+                    onlookupupdate={handleLookupChange}>
+                </c-custom-lookup>
+            </template>
+                <lightning-textarea label="Address" value={patient.Address__c} onchange={handleInputChange}
+                    data-field="Address__c"></lightning-textarea>
+                <lightning-textarea label="Medical History" value={patient.Medical_History__c}
+                    onchange={handleInputChange} data-field="Medical_History__c"></lightning-textarea>
+                <lightning-input label="Insurance Provider" type="text" value={patient.Insurance_Provider__c}
+                    onchange={handleInputChange} data-field="Insurance_Provider__c"></lightning-input>
+                <lightning-input label="Insurance Policy Number" type="text" value={patient.Insurance_Policy_Number__c}
+                    onchange={handleInputChange} data-field="Insurance_Policy_Number__c"></lightning-input>
+        </div>
+        <div slot="footer">
+            <lightning-button variant="brand" label="Register Patient" onclick={handleRegisterPatient}>
+            </lightning-button>
+        </div>
+    </lightning-card>
+</template>

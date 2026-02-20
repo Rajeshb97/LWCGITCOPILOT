@@ -1,0 +1,78 @@
+.globalSearch {
+    padding-left: 0px;
+    width: 85%;
+}
+.searchButton {
+    margin-top: 20px;
+    margin-left: 10px;
+}
+.localSearch {
+    display: block;
+}
+.iconMargin{
+    margin-top: 2px;
+} 
+
+
+
+/* Search Input and Button */
+lightning-input {
+    width: 100%;
+}
+
+lightning-layout {
+    align-items: center;
+}
+
+/* Card Padding 
+lightning-card {
+    padding: 1rem;
+    background-color: #ffffff;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}*/
+
+/* Table Styling */
+lightning-datatable {
+    margin-top: 1rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 0.25rem;
+}
+
+/* Pagination Centering */
+.slds-align_absolute-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Margin Around Dropdown and Buttons */
+.slds-var-m-around_medium {
+    margin: 1rem;
+}
+
+/* View Toggle Buttons */
+lightning-button-group lightning-button {
+    min-width: 100px;
+}
+
+/* Prevent long text from breaking layout */
+lightning-datatable .slds-truncate {
+    max-width: 250px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Badge spacing for pagination */
+.slds-badge_lightest {
+    padding: 0.25rem 0.75rem;
+    font-weight: bold;
+    background-color: #f4f6f9;
+}
+
+/* Adjust dropdown widths */
+lightning-combobox {
+    width: 100%;
+    max-width: 300px;
+}

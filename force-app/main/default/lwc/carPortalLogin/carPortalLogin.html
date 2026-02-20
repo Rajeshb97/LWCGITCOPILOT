@@ -1,0 +1,84 @@
+<template>
+    <div class="login-container slds-grid slds-grid_vertical-align-center">
+        <!-- Left Side - Welcome Section -->
+        <div class="left-section slds-size_1-of-2">
+            <div class="welcome-content">
+                <h1 class="slds-text-heading_large">Welcome to CarPortal</h1>
+                <p class="slds-text-heading_small">Rent. Lease. Drive Simple.</p>
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <lightning-icon icon-name="utility:car" size="small"></lightning-icon>
+                        <span>Find your perfect car</span>
+                    </div>
+                    <div class="feature-item">
+                        <lightning-icon icon-name="utility:key" size="small"></lightning-icon>
+                        <span>Earn from your vehicle</span>
+                    </div>
+                    <div class="feature-item">
+                        <lightning-icon icon-name="utility:lock" size="small"></lightning-icon>
+                        <span>Secure & trusted platform</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side - Login/Register Form -->
+        <div class="right-section slds-size_1-of-2">
+            <div class="form-container">
+                <!-- Login Form -->
+                <template if:true={showLogin}>
+                    <h2 class="slds-text-heading_medium">Login to Your Account</h2>
+                    <lightning-input type="email" label="Email" required value={email}></lightning-input>
+                    <lightning-input type="password" label="Password" required value={password}></lightning-input>
+                    
+                    <lightning-button label="Login" variant="brand" onclick={handleLogin} class="slds-m-top_medium"></lightning-button>
+                    
+                    <div class="slds-m-top_medium">
+                        <p>New user? <a href="#" onclick={switchToRegister}>Create an account</a></p>
+                    </div>
+                </template>
+
+                <!-- Registration Form -->
+                <template if:false={showLogin}>
+                    <h2 class="slds-text-heading_medium">Create Your Account</h2>
+                    
+                    <lightning-input label="Full Name" required value={fullName}></lightning-input>
+                    <lightning-input type="email" label="Email" required value={email}></lightning-input>
+                    <lightning-input type="tel" label="Mobile Number" required value={mobile}></lightning-input>
+                    <lightning-textarea label="Current Address" required value={address}></lightning-textarea>
+                    <lightning-input type="date" label="Date of Birth" required value={dob}></lightning-input>
+                    
+                    <!-- User Type Selection -->
+                    <div class="slds-form-element">
+                        <label class="slds-form-element__label">I want to:</label>
+                        <div class="slds-radio_button-group">
+                            <span class="slds-radio_button">
+                                <input type="radio" name="userType" id="rental" value="Rental" checked={isRental} onchange={handleUserTypeChange}/>
+                                <label class="slds-radio_button__label" for="rental">
+                                    <span class="slds-radio_faux">Rent a Car</span>
+                                </label>
+                            </span>
+                            <span class="slds-radio_button">
+                                <input type="radio" name="userType" id="lessor" value="Lessor" checked={isLessor} onchange={handleUserTypeChange}/>
+                                <label class="slds-radio_button__label" for="lessor">
+                                    <span class="slds-radio_faux">Lease My Car</span>
+                                </label>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Conditional Driving License Field -->
+                    <template if:true={isRental}>
+                        <lightning-input label="Driving License Number" required value={drivingLicense}></lightning-input>
+                    </template>
+
+                    <lightning-button label="Register" variant="brand" onclick={handleRegister} class="slds-m-top_medium"></lightning-button>
+                    
+                    <div class="slds-m-top_medium">
+                        <p>Already have an account? <a href="#" onclick={switchToLogin}>Login here</a></p>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </div>
+</template>

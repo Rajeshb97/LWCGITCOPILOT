@@ -1,0 +1,180 @@
+<template>
+ <lightning-card title="My Documents" icon-name="standard:document">
+        
+        <div class="slds-box slds-box_xx-small documentDetails">
+            <div class="slds-grid details">
+                <div class="slds-col">
+                    <lightning-input label="Document Title" value={documentTitle} placeholder="Please Enter Title."
+                        class="slds-m-bottom_small">
+                    </lightning-input>
+                </div>
+                <div class="slds-col">
+                    <lightning-combobox label="Category" value={category} placeholder="Select Category"
+                        options={categoryOptions} class="slds-m-bottom_small">
+                    </lightning-combobox>
+                </div>
+                <div class="slds-col">
+                    <lightning-input type="file" label="Choose file" onchange={handleFileChange}
+                        class="slds-m-bottom_small">
+                    </lightning-input>
+                </div>
+                <div class="slds-col">
+                    <button class="fully-custom-upload" onclick={handleUpload}>
+                      <lightning-icon icon-name="utility:upload" size="x-small"></lightning-icon>
+                      <span>Upload</span>
+                     </button>
+                </div>
+            </div>
+        </div>
+        <div class="slds-m-top_large">
+                <div class="slds-grid slds-align_absolute-center slds-m-bottom_small">
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-combobox
+                            value={pageSize}
+                            options={pageSizeOptions}
+                            onchange={handlePageSizeChange}
+                            class="slds-float_left">
+                        </lightning-combobox>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input
+                            type="search"
+                            label="Search"
+                            value={searchTerm}
+                            onchange={handleSearch}
+                            class="slds-float_right">
+                        </lightning-input>
+                    </div>
+                </div>
+         </div>
+       
+          <!-- <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_col-bordered">
+                <thead>
+                    <tr class="slds-text-title_caps">
+                        <th scope="col" onclick={handleSort} data-field="category">
+                            <div class="slds-truncate">Document Category</div>
+                        </th>
+                        <th scope="col" onclick={handleSort} data-field="title">
+                            <div class="slds-truncate">Document Title</div>
+                        </th>
+                        <th scope="col" onclick={handleSort} data-field="issueDate">
+                            <div class="slds-truncate">Issue Date</div>
+                        </th>
+                        <th scope="col" onclick={handleSort} data-field="expiryDate">
+                            <div class="slds-truncate">Expiry Date</div>
+                        </th>
+                        <th scope="col" onclick={handleSort} data-field="identificationNumber">
+                            <div class="slds-truncate">Identification #</div>
+                        </th>
+                        <th scope="col" onclick={handleSort} data-field="size">
+                            <div class="slds-truncate">Size</div>
+                        </th>
+                        <th scope="col" onclick={handleSort} data-field="uploadedBy">
+                            <div class="slds-truncate">Uploaded By</div>
+                        </th>
+                        <th scope="col">
+                            <div class="slds-truncate">Status</div>
+                        </th>
+                        <th scope="col">
+                            <div class="slds-truncate">Actions</div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={displayedDocuments} for:item="doc">
+                        <tr key={doc.id} class="slds-hint-parent">
+                            <td>
+                                <div class="slds-truncate">{doc.category}</div>
+                            </td>
+                            <td>
+                                <div class="slds-truncate">
+                                    <a href={doc.fileUrl} target="_blank">{doc.title}</a>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="slds-truncate">{doc.issueDate}</div>
+                            </td>
+                            <td>
+                                <div class="slds-truncate">{doc.expiryDate}</div>
+                            </td>
+                            <td>
+                                <div class="slds-truncate">{doc.identificationNumber}</div>
+                            </td>
+                            <td>
+                                <div class="slds-truncate">{doc.size}</div>
+                            </td>
+                            <td>
+                                <div class="slds-truncate">{doc.uploadedBy}</div>
+                            </td>
+                            <td>
+                                <div class="slds-truncate">
+                                    <span class="slds-badge slds-theme_success">Uploaded</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="slds-truncate">
+                                    <lightning-button-icon
+                                        icon-name="utility:download"
+                                        variant="border-filled"
+                                        alternative-text="Download"
+                                        title="Download"
+                                        class="slds-m-right_x-small"
+                                        onclick={handleDownload}
+                                        data-id={doc.id}>
+                                    </lightning-button-icon>
+                                    <lightning-button-icon
+                                        icon-name="utility:delete"
+                                        variant="border-filled"
+                                        alternative-text="Delete"
+                                        title="Delete"
+                                        onclick={handleDelete}
+                                        data-id={doc.id}>
+                                    </lightning-button-icon>
+                                </div>
+                            </td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table> -->
+        <lightning-datatable key-field="id" data={updateDisplayedDocuments} columns={columns} sorted-by={sortBy} sorted-direction={sortDirection} onsort={handleSort} hide-checkbox-column="true"></lightning-datatable>
+
+        <div class="slds-m-top_medium slds-align_absolute-center">
+            <lightning-button label="Previous" onclick={handlePreviousPage} disabled={disablePrevious}></lightning-button>
+            <span class="slds-m-horizontal_medium">Page {currentPage} of {totalPages}</span>
+            <lightning-button label="Next" onclick={handleNextPage} disabled={disableNext}></lightning-button>
+        </div>
+    </lightning-card>
+</template>
+
+
+
+ <!-- Documents Table 
+        <lightning-datatable
+            key-field="id"
+            data={filteredDocuments}
+            columns={columns}
+            hide-checkbox-column
+            default-sort-direction="desc"
+            sorted-by={sortedBy}
+            sorted-direction={sortDirection}
+            onsort={handleSort}>
+        </lightning-datatable>-->
+
+        <!-- Upload Section
+        <div class="slds-p-around_medium slds-box slds-m-bottom_medium">
+            <lightning-input label="Document Title" value={documentTitle} 
+                placeholder="Please Enter Title." class="slds-m-bottom_small">
+            </lightning-input>
+            
+            <lightning-combobox label="Category" value={category} placeholder="Select Category"
+                options={categoryOptions} class="slds-m-bottom_small">
+            </lightning-combobox>
+
+            <lightning-input type="file" label="Choose file" 
+                onchange={handleFileChange} class="slds-m-bottom_small">
+            </lightning-input>
+
+            <lightning-button label="Upload" variant="brand" 
+                onclick={handleUpload} >
+            </lightning-button>
+        </div> -->

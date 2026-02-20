@@ -1,0 +1,18 @@
+<template>
+    <lightning-card title="caseRecords" icon-name="standard:case">
+        <template if:true={cases}>
+            <lightning-datatable
+            key-field ="Id"
+            data={cases}
+            columns={columns}
+            draft-values={draftValue}
+            onsave={handleSave}
+            onrowaction={handleRowAction}
+            hide-checkbox-column>
+            </lightning-datatable>
+        </template>
+        <template if:true={error}>
+            <p>Errorlading cases:{error}</p>
+        </template>
+    </lightning-card>
+</template>

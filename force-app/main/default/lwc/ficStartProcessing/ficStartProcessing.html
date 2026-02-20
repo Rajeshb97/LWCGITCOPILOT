@@ -1,0 +1,14 @@
+<template>
+    <div class="slds-box slds-no-flex borderClass" style="margin-bottom: 20px;">
+        <lightning-card >
+            <div>
+                <lightning-icon icon-name="standard:case" alternative-text="Case" title="Case"></lightning-icon>
+                <span class="queueClass">{tab.tabName}</span>
+                <p class="slds-p-horizontal_small paragraphClass"> {tab.totalCases} item | Sorted by date and time received</p>
+            </div>
+            <div>
+                <lightning-button class="buttonClass" label="Start Processing"   onclick={handleChangeCaseOwner} disabled={buttonValue}></lightning-button>
+            </div>
+        </lightning-card>
+    </div>
+</template>

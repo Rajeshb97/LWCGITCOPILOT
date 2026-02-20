@@ -1,0 +1,51 @@
+<template>
+    <lightning-card title="Subscribe to Your Dream Car with Quiklyz Car Subscription" icon-name="standard:automobile">
+        <div class="slds-p-around_medium">
+            <!-- Tagline -->
+            <p class="slds-text-heading_small slds-m-bottom_medium">Discover the new standard in car subscription</p>
+
+            <!-- Search Form -->
+            <form class="slds-form slds-form_stacked" onsubmit={handleSearch}>
+                <!-- Make & Model Input -->
+                <div class="slds-form-element slds-m-bottom_medium">
+                    <label class="slds-form-element__label" for="makeModelInput">
+                        <abbr class="slds-required" title="required">* </abbr>Make and   Model
+                    </label>
+                    <div class="slds-form-element__control">
+                        <lightning-input
+                            id="makeModelInput"
+                            type="search"
+                            value={searchFilters.makeModel}
+                            onchange={handleMakeModelChange}
+                            placeholder="Search for your dream car"
+                            required>
+                        </lightning-input>
+                    </div>
+                </div>
+
+                <!-- Monthly Rental Picklist -->
+                <div class="slds-form-element slds-m-bottom_large">
+                    <label class="slds-form-element__label" for="rentalInput">Monthly Rental</label>
+                    <div class="slds-form-element__control">
+                        <lightning-combobox
+                            id="rentalInput"
+                            name="rental"
+                            value={searchFilters.monthlyRental}
+                            placeholder="Any"
+                            options={rentalOptions}
+                            onchange={handleRentalChange}>
+                        </lightning-combobox>
+                    </div>
+                </div>
+
+                <!-- Find Cars Button -->
+                <lightning-button
+                    class="slds-align_absolute-center"
+                    variant="brand"
+                    type="submit"
+                    label="Find Cars">
+                </lightning-button>
+            </form>
+        </div>
+    </lightning-card>
+</template>

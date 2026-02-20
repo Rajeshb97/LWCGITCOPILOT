@@ -1,0 +1,41 @@
+<template>
+<div class="background" style={backgroundStyle}>
+      <div class="login-box">
+        <div class="logo-box" style={backgroundLogoStyle}>
+            <div class="create-account">
+                <h2> Welcome to the HR Portal!</h2>
+                  <p>Your go-to hub for onboarding, benefits, career growth, and company policies. We're here to help—explore and reach out anytime!</p>
+            </div>
+        </div>
+        <div class="login-content">
+          <h1>USER LOGIN</h1>
+          <input
+            class="input-field"
+            label="Username"
+            placeholder="Username"
+            onchange={handleUsernameChange}
+            required
+          ></input>
+          <input
+            class="input-field"
+            label="Password"
+            type="password"
+            placeholder="Password"
+            onchange={handlePasswordChange}
+            required  
+          ></input>
+          <div class="options">
+            <div class="remember-me"> 
+                <input type="checkbox" class="remember-toggle" onchange={handleRememberMeChange}></input>
+                <p >Remember Me</p>
+            </div>
+            <a class="forgot-link" href="#" onclick={handleForgotPassword}>Forgot Password?</a>
+          </div>
+          <button
+            class="login-button"
+            onclick={handleLogin}
+          >Login</button>
+        </div>
+      </div>
+    </div>
+</template>

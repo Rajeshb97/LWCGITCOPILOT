@@ -1,0 +1,9 @@
+<template>
+     <lightning-card title="Contact List">
+        <template for:each={contacts} for:item="con">
+            <div key={con.Id} class="contact-item" data-id={con.Id} onclick={handleClick}>
+                {con.FirstName} {con.LastName}
+            </div>
+        </template>
+    </lightning-card>
+</template>

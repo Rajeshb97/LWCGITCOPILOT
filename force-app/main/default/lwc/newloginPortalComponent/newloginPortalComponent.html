@@ -1,0 +1,72 @@
+<template>
+    <div class="login-container slds-theme_default">
+        <div class="login-box slds-p-around_large">
+            
+            <div class="slds-grid slds-gutters">
+                <div class="slds-col">
+                    <span>
+                    <h1 class="slds-text-heading_medium slds-m-bottom_large" style="text-align: left">
+                        <span style="color: #6434d4">New</span> India Assurance
+                    </h1>
+                   </span>
+                </div>
+                <div class="slds-col">
+                    <span>
+                    <p class="slds-text-body_regular slds-m-bottom_medium " style="text-align: Right">New User?<a href="/Sign Up" style="color: #6434d4">Sign Up</a>
+                     </p>
+                   </span>
+                </div>
+            </div>
+            <div style= "margin-top: 55px">
+            <div class="slds-grid slds-gutters">
+                <div class="slds-col">
+                    <span>
+                         <img src={imageUrl}>
+                   </span>
+                </div>
+                <div class="slds-col">
+                    <span>
+                        <h2 class="slds-text-heading_medium slds-m-bottom_large" style="text-align: left">Welcome Back!</h2>
+                        <p class="slds-text-body_regular slds-m-bottom_medium" style="text-align: left">Login to continue</p>
+                        <lightning-input
+                        type="email"
+                        label="Username"
+                        value={username}
+                        placeholder="username@example.com"
+                        class="slds-m-bottom_medium"
+                         variant="label-hidden"
+                        ></lightning-input>
+            
+                        <lightning-input
+                        type="password"
+                        label="Password"
+                        value={password}
+                        placeholder="Enter Password"
+                        class="slds-m-bottom_medium"
+                        variant="label-hidden"
+                         ></lightning-input>
+                         <div class="slds-grid slds-gutters">
+                         <div class="slds-col">
+                         <span>
+                               <lightning-button
+                                label="LOGIN"
+                                class="login-button slds-m-bottom_small" style="text-align: left" 
+                                onclick={handleLogin}
+                                ></lightning-button>
+                          </span>
+                          </div>
+                           <div class="slds-col">
+                              <span>
+                               <div class="slds-text-body_regular slds-m-bottom_medium " >
+                               <a href="#" onclick={handleForgotPassword}>FORGET PASSWORD</a>
+                               </div>
+                               </span>
+                           </div>
+                         </div>
+                    </span>
+                </div> 
+            </div> 
+            </div>         
+        </div>
+    </div>
+</template>

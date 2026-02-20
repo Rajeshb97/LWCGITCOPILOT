@@ -1,0 +1,18 @@
+<template>
+<lightning-card title="LMS Component B">
+    <div class="slds-p-horizontal_small">
+      Message received from Comp A : - <strong>{messageReceived}</strong></div>
+    <br>
+    <div class="slds-p-horizontal_small">
+      <lightning-button variant="brand"
+                        label="Subscribe"
+                        onclick={subscribeHandler}>
+      </lightning-button>
+              
+      <lightning-button variant="brand"
+                        label="Un-Subscribe"
+                        onclick={unsuncribeHandler}>
+      </lightning-button>
+    </div>
+</lightning-card>
+</template>

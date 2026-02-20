@@ -1,0 +1,357 @@
+<template>
+    <div class="container">
+        <div class="header">
+            <div class="slds-grid slds-grid_align-spread ">
+                <div class="slds-col my-home" style="color: #256052 padding:1.25px">
+                    <span>My Home</span>
+                </div>
+                <div class="slds-col ">
+                    <span><button
+            class="onboarding-button"
+            onclick={handleOnBoarding}
+          >Onboarding</button></span>
+                    <!-- <lightning-button class="btn-purple btn slds-m-left_x-small" label="Onboarding" title="Please complete your Onboarding" onclick={handleClick} ></lightning-button></span> -->
+                </div>
+            </div>
+        </div>
+
+        <div class="pageinner">
+            <header class="page-title-bar slds-border_bottom">
+                <h1 > My Home
+                    <small style="color: #6da6d0" class="mr-2"> >> view and add details </small>
+                </h1>
+            </header>
+        </div>
+        <div class="slds-grid">
+            <div class="slds-col slds-size_2-of-12">
+                <lightning-vertical-navigation>
+                    <lightning-vertical-navigation-section>
+                        <lightning-vertical-navigation-item-icon label="Profile" name="Profile"
+                            icon-name="utility:profile" class="nav-border">
+                        </lightning-vertical-navigation-item-icon>
+                        <lightning-vertical-navigation-item-icon label="Details" name="Details" icon-name="utility:user"
+                            class="nav-border">
+                        </lightning-vertical-navigation-item-icon>
+                        <lightning-vertical-navigation-item-icon label="skills" name="skills" icon-name="utility:lock"
+                            class="nav-border">
+                        </lightning-vertical-navigation-item-icon>
+                        <lightning-vertical-navigation-item-icon label="Documents" name="Documents"
+                            icon-name="utility:contract_doc" class="nav-border">
+                        </lightning-vertical-navigation-item-icon>
+                        <lightning-vertical-navigation-item-icon label="Bank" name="Bank" icon-name="utility:agent_home"
+                            class="nav-border">
+                        </lightning-vertical-navigation-item-icon>
+                        <lightning-vertical-navigation-item-icon label="Job history" name="Job history"
+                            icon-name="utility:real_time" class="nav-border">
+                        </lightning-vertical-navigation-item-icon>
+                        <lightning-vertical-navigation-item-icon label="Reference" name="Reference"
+                            icon-name="utility:hierarchy" class="nav-border">
+                        </lightning-vertical-navigation-item-icon>
+                        <lightning-vertical-navigation-item-icon label="Education" name="Education"
+                            icon-name="utility:education" class="nav-border">
+                        </lightning-vertical-navigation-item-icon>
+                        <lightning-vertical-navigation-item-icon label="Certification" name="Certification"
+                            icon-name="utility:open_folder" class="nav-border">
+                        </lightning-vertical-navigation-item-icon>
+                         <lightning-vertical-navigation-item-icon label="Family" name="Family"
+                            icon-name="utility:groups" class="nav-border">
+                        </lightning-vertical-navigation-item-icon>
+                         <lightning-vertical-navigation-item-icon label="Emergency" name="Emergency"
+                            icon-name="utility:announcement" class="nav-border">
+                        </lightning-vertical-navigation-item-icon>
+                         <lightning-vertical-navigation-item-icon label="Change Password" name="Change Password"
+                            icon-name="utility:reset_password" class="nav-border">
+                        </lightning-vertical-navigation-item-icon>
+                         <lightning-vertical-navigation-item-icon label="Separation Request" name="Separation Request"
+                            icon-name="utility:change_request" class="nav-border">
+                        </lightning-vertical-navigation-item-icon>
+                    </lightning-vertical-navigation-section>
+                </lightning-vertical-navigation>
+            </div>
+            <div class="slds-col slds-size_10-of-12">
+                <div class="profile-box ">
+                    <div class="profile-name">
+                        <div>
+                            <img class="profileImage" alt="ProfilePic logo" src={Profile}/>
+                            <!-- Edit Icon positioned on the top right of the image -->
+                            <lightning-icon icon-name='utility:edit' alternative-text='Edit' size='small'
+                                style="margin-left: 10px;"></lightning-icon>
+                        </div>
+                        <h2 class="profileSection">
+                            Bollini Rajesh (EC-443)
+                        </h2>
+                        <p class="Designation">
+                            <span class="font-weight">Associate Software Engineer</span>
+                            <span class="purple">Software Development</span>
+                        </p>
+                    </div>
+                    <div>
+                        <div class="slds-grid slds-gutters profilecompletedbox">
+                            <div class="slds-col slds-size_1-of-2 ">
+                                <div class="progress">
+                                    <div class="profile-Progress">
+                                        <div class="slds-grid">
+                                            <lightning-icon icon-name="utility:edit" alternative-text="Edit"
+                                                size="x-small" class="slds-m-right_xx-small">
+                                            </lightning-icon>
+                                            <h3 class="">Profile Completed</h3>
+                                        </div>
+                                        <lightning-progress-ring value="25" size="large"> </lightning-progress-ring>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 profilecompletedbox1 profile-Progress1">
+                                <div style="display: flex; justify-content: center;">
+                                    <table style="width: 100%; border-collapse: collapse;">
+                                        <tbody>
+                                            <tr style="background-color:#eef4ff;">
+                                                <td style="padding: 8px;">
+                                                    <lightning-icon icon-name='standard:avatar_loading'
+                                                        alternative-text='avatar' size='medium'></lightning-icon>
+                                                </td>
+                                                <td style="padding: 8px; font-weight: bold;">
+                                                    Code
+                                                </td>
+                                                <td style="padding: 8px;">
+                                                    EC-443
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="padding: 8px;">
+                                                    <lightning-icon icon-name='standard:email' alternative-text='email'
+                                                        size='medium'></lightning-icon>
+                                                </td>
+                                                <td style="padding: 8px; font-weight: bold;">
+                                                    Email
+                                                </td>
+                                                <td style="padding: 8px;">
+                                                    rajesh.bollini@rudhrainfosolutions.com
+                                                </td>
+                                            </tr>
+                                            <tr style="background-color: #eef4ff;">
+                                                <td style="padding: 8px;">
+                                                    <lightning-icon icon-name='standard:call' alternative-text='call'
+                                                        size='medium'></lightning-icon>
+                                                </td>
+                                                <td style="padding: 8px; font-weight: bold;">
+                                                    Phone
+                                                </td>
+                                                <td style="padding: 8px;">
+                                                    +91-9581368576
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="padding: 8px;">
+                                                    <lightning-icon icon-name='standard:avatar'
+                                                        alternative-text='avatar_loading' size='medium'>
+                                                    </lightning-icon>
+                                                </td>
+                                                <td style="padding: 8px; font-weight: bold;">
+                                                    Brand / Grade
+                                                </td>
+                                                <td style="padding: 8px;">
+                                                    A1
+                                                </td>
+                                            </tr>
+                                            <tr style="background-color: #eef4ff;">
+                                                <td style="padding: 8px;">
+                                                    <lightning-icon icon-name='standard:client'
+                                                        alternative-text='client' size='medium'></lightning-icon>
+                                                </td>
+                                                <td style="padding: 8px; font-weight: bold;">
+                                                    Reporting Manager
+                                                </td>
+                                                <td style="padding: 8px;">
+                                                    Yaswanth Mathyam
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="padding: 8px;">
+                                                    <lightning-icon icon-name='utility:date_input'
+                                                        alternative-text='date_input' variant='warning' size='medium'>
+                                                    </lightning-icon>
+                                                </td>
+                                                <td style="padding: 8px; font-weight: bold;">
+                                                    Date of Joining
+                                                </td>
+                                                <td style="padding: 8px;">
+                                                    Nov 14, 2023
+                                                </td>
+                                            </tr>
+                                            <tr style="background-color: #eef4ff;">
+                                                <td style="padding: 8px;">
+                                                    <lightning-icon icon-name='utility:user_role'
+                                                        alternative-text='user_role' variant='success' size='medium'>
+                                                    </lightning-icon>
+                                                </td>
+                                                <td style="padding: 8px; font-weight: bold;">
+                                                    Employment Type
+                                                </td>
+                                                <td style="padding: 8px;">
+                                                    Full Time Permanent
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="padding: 8px;">
+                                                    <lightning-icon icon-name='utility:user_role'
+                                                        alternative-text='user_role' variant='error' size='medium'>
+                                                    </lightning-icon>
+                                                </td>
+                                                <td style="padding: 8px; font-weight: bold;">
+                                                    Service Status
+                                                </td>
+                                                <td style="padding: 8px;">
+                                                    Probation
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
+
+<!--<div class="slds-grid slds-wrap">
+           
+            <div class="slds-col slds-size_1-of-5 slds-p-right_medium">
+                <div class="slds-nav-vertical">
+                    <div class="slds-nav-vertical__section">
+                        <ul>
+                            <li class="slds-nav-vertical__item NavigateStyle">
+                                <a class="slds-nav-vertical__action">Profile</a>
+                            </li>
+                            <li class="slds-nav-vertical__item">
+                                <a class="slds-nav-vertical__action">Details</a>
+                            </li>
+                            <li class="slds-nav-vertical__item">
+                                <a class="slds-nav-vertical__action">Skills</a>
+                            </li>
+                            <li class="slds-nav-vertical__item">
+                                <a class="slds-nav-vertical__action">Documents</a>
+                            </li>
+                            <li class="slds-nav-vertical__item">
+                                <a class="slds-nav-vertical__action">Bank</a>
+                            </li>
+                            <li class="slds-nav-vertical__item">
+                                <a class="slds-nav-vertical__action">Job History</a>
+                            </li>
+                            <li class="slds-nav-vertical__item">
+                                <a class="slds-nav-vertical__action">References</a>
+                            </li>
+                            <li class="slds-nav-vertical__item">
+                                <a class="slds-nav-vertical__action">Education</a>
+                            </li>
+                            <li class="slds-nav-vertical__item">
+                                <a class="slds-nav-vertical__action">Certification</a>
+                            </li>
+                            <li class="slds-nav-vertical__item">
+                                <a class="slds-nav-vertical__action">Family</a>
+                            </li>
+                            <li class="slds-nav-vertical__item">
+                                <a class="slds-nav-vertical__action">Emergency</a>
+                            </li>
+                            <li class="slds-nav-vertical__item">
+                                <a class="slds-nav-vertical__action">Change Password</a>
+                            </li>
+                            <li class="slds-nav-vertical__item">
+                                <a class="slds-nav-vertical__action">Separation Request</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>-->
+
+
+<!--<div class="profile-container slds-p-around_medium">
+      
+        <div class="header-section slds-m-bottom_medium">
+            <h1 class="slds-text-heading_large">Profile</h1>
+            <div class="navigation slds-m-top_medium">
+                <ul class="slds-list_horizontal">
+                    <li class="slds-m-right_large"><a href="#">Details</a></li>
+                    <li class="slds-m-right_large"><a href="#">Skills</a></li>
+                    <li class="slds-m-right_large"><a href="#">Documents</a></li>
+                    <li class="slds-m-right_large"><a href="#">Bank</a></li>
+                    <li class="slds-m-right_large"><a href="#">Job History</a></li>
+                    <li class="slds-m-right_large"><a href="#">References</a></li>
+                    <li class="slds-m-right_large"><a href="#">Education</a></li>
+                    <li class="slds-m-right_large"><a href="#">Certification</a></li>
+                    <li class="slds-m-right_large"><a href="#">Family</a></li>
+                    <li class="slds-m-right_large"><a href="#">Emergency</a></li>
+                    <li class="slds-m-right_large"><a href="#">Change Password</a></li>
+                    <li><a href="#">Separation Request</a></li>
+                </ul>
+            </div>
+            <hr class="slds-m-vertical_medium"/>
+        </div>
+
+       
+        <div class="profile-summary slds-grid slds-wrap slds-gutters">
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-4">
+                <h2 class="slds-text-heading_medium">{employeeName} ({employeeCode})</h2>
+                <p class="slds-text-body_regular slds-m-top_x-small">{jobTitle}</p>
+                
+             
+                <div class="slds-m-top_medium">
+                    <h3 class="slds-text-heading_small">Profile Completed</h3>
+                    <div class="slds-progress-bar slds-m-top_x-small" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" role="progressbar">
+                        <span class="slds-progress-bar__value" style="width:100%">
+                            <span class="slds-assistive-text">Progress: 100%</span>
+                        </span>
+                    </div>
+                    <span class="slds-text-body_small slds-m-left_x-small">100%</span>
+                </div>
+            </div>
+            
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 slds-text-align_right">
+                <lightning-button label="Edit Profile" variant="neutral" class="slds-m-bottom_small"></lightning-button>
+            </div>
+        </div>
+
+       
+        <div class="employee-details slds-grid slds-wrap slds-gutters slds-m-top_large">
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                <div class="detail-item slds-m-bottom_medium">
+                    <h4 class="slds-text-title slds-text-color_weak">Code</h4>
+                    <p>{employeeCode}</p>
+                </div>
+                <div class="detail-item slds-m-bottom_medium">
+                    <h4 class="slds-text-title slds-text-color_weak">Email</h4>
+                    <p>{employeeEmail}</p>
+                </div>
+                <div class="detail-item slds-m-bottom_medium">
+                    <h4 class="slds-text-title slds-text-color_weak">Phone</h4>
+                    <p>{employeePhone}</p>
+                </div>
+            </div>
+            
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                <div class="detail-item slds-m-bottom_medium">
+                    <h4 class="slds-text-title slds-text-color_weak">Band / Grade</h4>
+                    <p>{employeeBand}</p>
+                </div>
+                <div class="detail-item slds-m-bottom_medium">
+                    <h4 class="slds-text-title slds-text-color_weak">UAN</h4>
+                    <p>{employeeUAN}</p>
+                </div>
+                <div class="detail-item slds-m-bottom_medium">
+                    <h4 class="slds-text-title slds-text-color_weak">Reporting Manager</h4>
+                    <p>{reportingManager}</p>
+                </div>
+            </div>
+        </div>
+
+      
+        <div class="joining-date slds-m-top_large">
+            <h4 class="slds-text-title slds-text-color_weak">Date of Joining</h4>
+            <p>{dateOfJoining}</p>
+        </div>
+    </div>-->

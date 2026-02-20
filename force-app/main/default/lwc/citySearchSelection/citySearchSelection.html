@@ -1,0 +1,40 @@
+<template>
+    <lightning-card>
+        <div class="container">
+            <h1 class="header">Select Your City</h1>
+            <div class="slds-p-around_medium">
+            <!-- Search Input -->
+            <lightning-input type="text" placeholder="Start your journey by choosing your city" onchange={handleSearch}></lightning-input>
+        </div>
+            <div class="divider"></div>
+            
+            <h2 class="section-header">Popular Cities</h2>
+            <ul class="city-list">
+                <li class="city-item" onclick={handleCitySelect}>Mumbai</li>
+                <li class="city-item" onclick={handleCitySelect}>Bengaluru</li>
+                <li class="city-item" onclick={handleCitySelect}>Delhi</li>
+                <li class="city-item" onclick={handleCitySelect}>Hyderabad</li>
+                <li class="city-item" onclick={handleCitySelect}>Gurugram</li>
+                <li class="city-item" onclick={handleCitySelect}>Chennai</li>
+                <li class="city-item" onclick={handleCitySelect}>Pune</li>
+                <li class="city-item" onclick={handleCitySelect}>Noida</li>
+            </ul>
+            
+            <div class="divider"></div>
+            
+            <h2 class="section-header">Other Cities</h2>
+            <ul class="city-list">
+                <li class="city-item" onclick={handleCitySelect}>Ahmedabad</li>
+                <li class="city-item" onclick={handleCitySelect}>Bhopal</li>
+                <li class="city-item" onclick={handleCitySelect}>Chandigarh</li>
+                <li class="city-item" onclick={handleCitySelect}>Coimbatore</li>
+                <li class="city-item" onclick={handleCitySelect}>Faridabad</li>
+                <li class="city-item" onclick={handleCitySelect}>Gandhinagar</li>
+                <li class="city-item" onclick={handleCitySelect}>Ghaziabad</li>
+                <li class="city-item" onclick={handleCitySelect}>Indore</li>
+                <li class="city-item" onclick={handleCitySelect}>Jaipur</li>
+                <li class="city-item" onclick={handleCitySelect}>Kolkata</li>
+            </ul>
+        </div>
+    </lightning-card>
+</template>

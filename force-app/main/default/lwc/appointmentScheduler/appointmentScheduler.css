@@ -1,0 +1,152 @@
+.custom-container{
+	color : black;
+}
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 1px;
+    background: #ddd;
+}
+
+.day-name {
+    font-weight: bold;
+    padding: 6px;
+    text-align: center;
+    background-color: #f4f6f9;
+}
+
+.day-number {
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+}
+
+.default-cell {
+    background-color: white;
+    padding: 4px;
+    height: 80px;
+}
+
+.other-month {
+    background-color: #f0f0f0; /* Light gray for overflow days */
+    color: #aaa; /* Dimmed text */
+    padding: 4px;
+    height: 80px;
+}
+
+.appointment {
+    background: #dce6f1;
+    padding: 2px 4px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    margin-top: 2px;
+}
+.calendar-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+.filter-group {
+    display: flex;
+    gap: 10px;
+}
+.week-view {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #ccc;
+}
+.week-slot {
+    display: flex;
+    align-items: center;
+    border-top: 1px solid #eee;
+    height: 50px;
+}
+.time-label {
+    width: 60px;
+    text-align: right;
+    padding-right: 10px;
+    font-size: 0.85rem;
+    color: #666;
+}
+.appointments-slot {
+    flex: 1;
+    border-left: 1px solid #eee;
+}
+.create-btn {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+}
+
+
+
+
+
+
+
+/* -----------------================================== */
+
+.calendar-toolbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem;
+    font-weight: bold;
+    background-color: #f0f0f0;
+    border-bottom: 1px solid #ccc;
+}
+
+.calendar-header {
+    display: grid;
+    grid-template-columns: 80px repeat(7, 1fr);
+    background-color: #f7f7f7;
+    font-weight: bold;
+    border-bottom: 1px solid #ccc;
+}
+
+.time-column-header {
+    height: 40px;
+    border-right: 1px solid #ccc;
+}
+
+.day-column-header {
+    padding: 8px;
+    text-align: center;
+    border-right: 1px solid #ccc;
+}
+
+.week-calendar-grid {
+    display: flex;
+    flex-direction: column;
+}
+
+.hour-row {
+    display: grid;
+    grid-template-columns: 80px repeat(7, 1fr);
+    min-height: 40px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.time-column {
+    text-align: center;
+    background-color: #f9f9f9;
+    font-size: 12px;
+    padding-top: 4px;
+    border-right: 1px solid #ccc;
+}
+
+.calendar-cell {
+    border-right: 1px solid #eee;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out;
+}
+
+.calendar-cell:hover {
+    background-color: #d9eaff;
+}
+
+.even-row {
+    background-color: #fafafa;
+}
+
+.odd-row {
+    background-color: #fff;
+}

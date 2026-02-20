@@ -1,0 +1,6 @@
+<template>
+<lightning-card  title="AccountDetailsParen-child">
+     <p><strong>Account Id:</strong> {recordId}</p>
+        <c-contact-list-parent-to-child account-id={recordId} oncontactadded={handleContactAdded}></c-contact-list-parent-to-child>
+</lightning-card>
+</template>
