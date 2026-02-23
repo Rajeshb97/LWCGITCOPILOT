@@ -10,9 +10,37 @@
             </template>
 
             <!-- Success State -->
-            <template if:true={cases}>
-                  <!-- Success State -->
+            <template if:true={filteredCases}>
                 <div class="table-wrapper">
+                    <!-- Search and Filter Section -->
+                    <div class="search-filter-container">
+                        <div class="search-box">
+                            <lightning-icon icon-name="utility:search" size="small" class="search-icon"></lightning-icon>
+                            <input 
+                                type="text" 
+                                class="search-input" 
+                                placeholder="Search cases by Subject, Status..."
+                                value={searchTerm}
+                                onchange={handleSearchChange}
+                                onkeyup={handleSearchChange}>
+                        </div>
+                        <div class="filter-controls">
+                            <select class="filter-dropdown" onchange={handleStatusFilter}>
+                                <option value="">All Status</option>
+                                <option value="New">New</option>
+                                <option value="Open">Open</option>
+                                <option value="Closed">Closed</option>
+                                <option value="Escalated">Escalated</option>
+                            </select>
+                            <select class="filter-dropdown" onchange={handlePriorityFilter}>
+                                <option value="">All Priority</option>
+                                <option value="High">High</option>
+                                <option value="Medium">Medium</option>
+                                <option value="Low">Low</option>
+                            </select>
+                        </div>
+                    </div>
+                    
                     <div class="table-header">
                         <h3 class="table-title">Case Records ({caseCount})</h3>
                         <button class="refresh-btn" onclick={handleRefresh} title="Refresh cases">
@@ -22,7 +50,7 @@
                     <div class="table-container">
                         <lightning-datatable
                             key-field="Id"
-                            data={cases}
+                            data={filteredCases}
                             columns={columns}
                             draft-values={draftValues}
                             onsave={handleSave}

@@ -7,9 +7,13 @@ import { ShowToastEvent } from 'lightning/platformShowToastEvent';
 
 export default class copilotDemo extends LightningElement {
     @track cases = [];
+    @track filteredCases = [];
     @track error = null;
     @track isLoading = false;
     @track draftValues = [];
+    @track searchTerm = '';
+    @track statusFilter = '';
+    @track priorityFilter = '';
     wiredCasesResult;
 
     columns = [
@@ -30,7 +34,7 @@ export default class copilotDemo extends LightningElement {
     ];
 
     get caseCount() {
-        return this.cases?.length || 0;
+        return this.filteredCases?.length || 0;
     }
 
     get isEmpty() {
@@ -47,11 +51,46 @@ export default class copilotDemo extends LightningElement {
             this.cases = data;
             this.error = null;
             this.isLoading = false;
+            this.applyFilters();
         } else if (error) {
             this.error = this.formatErrorMessage(error);
             this.cases = [];
+            this.filteredCases = [];
             this.isLoading = false;
         }
+    }
+
+    handleSearchChange(event) {
+        this.searchTerm = event.target.value.toLowerCase();
+        this.applyFilters();
+    }
+
+    handleStatusFilter(event) {
+        this.statusFilter = event.target.value;
+        this.applyFilters();
+    }
+
+    handlePriorityFilter(event) {
+        this.priorityFilter = event.target.value;
+        this.applyFilters();
+    }
+
+    applyFilters() {
+        this.filteredCases = this.cases.filter(caseItem => {
+            // Search filter
+            const matchesSearch = !this.searchTerm || 
+                caseItem.Subject?.toLowerCase().includes(this.searchTerm) ||
+                caseItem.Status?.toLowerCase().includes(this.searchTerm) ||
+                caseItem.Id?.toLowerCase().includes(this.searchTerm);
+
+            // Status filter
+            const matchesStatus = !this.statusFilter || caseItem.Status === this.statusFilter;
+
+            // Priority filter
+            const matchesPriority = !this.priorityFilter || caseItem.Priority === this.priorityFilter;
+
+            return matchesSearch && matchesStatus && matchesPriority;
+        });
     }
 
     handleRowAction(event) {
@@ -89,6 +128,9 @@ export default class copilotDemo extends LightningElement {
                 this.showToast('Success', 'Cases updated successfully', 'success');
                 return refreshApex(this.wiredCasesResult);
             })
+            .then(() => {
+                this.applyFilters();
+            })
             .catch(error => {
                 this.showToast('Error', this.formatErrorMessage(error), 'error');
                 console.error(error);
@@ -105,6 +147,9 @@ export default class copilotDemo extends LightningElement {
                 this.showToast('Success', 'Case deleted successfully', 'success');
                 return refreshApex(this.wiredCasesResult);
             })
+            .then(() => {
+                this.applyFilters();
+            })
             .catch(error => {
                 this.showToast('Error', this.formatErrorMessage(error), 'error');
                 console.error(error);
@@ -115,6 +160,7 @@ export default class copilotDemo extends LightningElement {
         this.isLoading = true;
         refreshApex(this.wiredCasesResult)
             .then(() => {
+                this.applyFilters();
                 this.showToast('Success', 'Cases refreshed', 'success');
             })
             .catch(error => {
